@@ -11,7 +11,7 @@ const fadeUp = {
 
 export default function ValuePillars() {
     return (
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-800/30">
+        <section className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-line">
             <div className="max-w-6xl mx-auto">
                 <motion.div
                     variants={fadeUp}
@@ -21,10 +21,10 @@ export default function ValuePillars() {
                     transition={{ duration: 0.5 }}
                     className="text-center mb-12"
                 >
-                    <span className="text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-                        What I Bring
+                    <span className="font-mono text-xs uppercase tracking-widest text-muted">
+                        02 / What I Bring
                     </span>
-                    <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
+                    <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-fg mt-3">
                         My Value Pillars
                     </h2>
                 </motion.div>
@@ -40,18 +40,18 @@ export default function ValuePillars() {
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                                className="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700
-                           hover:border-indigo-200 dark:hover:border-indigo-700 hover:shadow-lg dark:hover:shadow-indigo-900/10
+                                className="p-6 rounded-lg bg-card border border-line
+                           hover:border-muted 
                            transition-all duration-300 group"
                             >
-                                <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center mb-4
-                                group-hover:bg-indigo-100 dark:group-hover:bg-indigo-900/50 transition-colors">
-                                    {Icon && <Icon size={20} className="text-indigo-600 dark:text-indigo-400" />}
+                                <div className="w-10 h-10 rounded-lg bg-bg border border-line flex items-center justify-center mb-4
+                                 transition-colors">
+                                    {Icon && <Icon size={20} className="text-muted" />}
                                 </div>
-                                <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-2">
+                                <h3 className="text-base font-semibold text-fg mb-2">
                                     {pillar.title}
                                 </h3>
-                                <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                                <p className="text-sm text-muted leading-relaxed">
                                     {pillar.description}
                                 </p>
                             </motion.div>

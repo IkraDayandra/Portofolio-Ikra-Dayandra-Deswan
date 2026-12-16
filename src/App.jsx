@@ -9,6 +9,7 @@ import SkillGrid from './components/SkillGrid';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import { MotionConfig } from 'framer-motion';
 
 function App() {
   const [dark, setDark] = useState(() => {
@@ -31,7 +32,8 @@ function App() {
   const toggleTheme = () => setDark((v) => !v);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-900 text-slate-900 dark:text-white transition-colors duration-300">
+    <MotionConfig reducedMotion="user">
+    <div className="min-h-screen bg-bg text-fg antialiased transition-colors duration-300">
       <Navbar dark={dark} onToggle={toggleTheme} />
       <main>
         <Hero />
@@ -45,6 +47,7 @@ function App() {
       </main>
       <Footer />
     </div>
+    </MotionConfig>
   );
 }
 

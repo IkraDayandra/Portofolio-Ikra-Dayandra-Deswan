@@ -40,12 +40,12 @@ export default function Contact() {
     };
 
     const inputBase =
-        'w-full px-4 py-2.5 rounded-xl border bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm placeholder-slate-400 dark:placeholder-slate-500 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent';
-    const inputNormal = 'border-slate-200 dark:border-slate-700';
+        'w-full px-4 py-2.5 rounded-lg border bg-card text-fg text-sm placeholder-muted/70 transition-all duration-200 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent';
+    const inputNormal = 'border-line';
     const inputError = 'border-red-400 dark:border-red-600';
 
     return (
-        <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8">
+        <section id="contact" className="py-24 sm:py-32 border-t border-line px-4 sm:px-6 lg:px-8">
             <div className="max-w-6xl mx-auto">
                 <motion.div
                     variants={fadeUp}
@@ -55,13 +55,13 @@ export default function Contact() {
                     transition={{ duration: 0.5 }}
                     className="mb-12"
                 >
-                    <span className="text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-                        Get in Touch
+                    <span className="font-mono text-xs uppercase tracking-widest text-muted">
+                        07 / Get in Touch
                     </span>
-                    <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
+                    <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-fg mt-3">
                         {contact.title}
                     </h2>
-                    <p className="mt-3 text-slate-500 dark:text-slate-400 text-sm max-w-xl">{contact.text}</p>
+                    <p className="mt-3 text-muted text-sm max-w-xl">{contact.text}</p>
                 </motion.div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -93,8 +93,8 @@ export default function Contact() {
                             value={contact.location}
                         />
 
-                        <div className="mt-8 p-5 rounded-2xl bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800">
-                            <p className="text-sm text-indigo-700 dark:text-indigo-300 font-medium">
+                        <div className="mt-8 p-5 rounded-lg bg-card border border-line">
+                            <p className="text-sm text-muted font-medium">
                                 {contact.footerNote}
                             </p>
                         </div>
@@ -111,11 +111,11 @@ export default function Contact() {
                         {submitted ? (
                             <div className="h-full flex items-center justify-center">
                                 <div className="text-center py-12">
-                                    <CheckCircle size={48} className="text-emerald-500 mx-auto mb-4" />
-                                    <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">
+                                    <CheckCircle size={48} className="text-muted mx-auto mb-4" />
+                                    <h3 className="text-lg font-semibold text-fg mb-2">
                                         Thanks! I'll get back to you.
                                     </h3>
-                                    <p className="text-sm text-slate-500 dark:text-slate-400">
+                                    <p className="text-sm text-muted">
                                         Your message has been received.
                                     </p>
                                 </div>
@@ -156,7 +156,7 @@ export default function Contact() {
                                     className={`${inputBase} ${errors.subject ? inputError : inputNormal}`}
                                 />
                                 <div>
-                                    <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">
+                                    <label htmlFor="contact-message" className="block text-xs font-semibold text-muted mb-1.5">
                                         Message <span className="text-red-400">*</span>
                                     </label>
                                     <textarea
@@ -172,10 +172,9 @@ export default function Contact() {
                                 </div>
                                 <button
                                     type="submit"
-                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl
-                             bg-indigo-600 text-white font-semibold text-sm
-                             hover:bg-indigo-700 active:scale-95 transition-all duration-200
-                             shadow-lg shadow-indigo-500/25 cursor-pointer"
+                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full
+                             bg-fg text-bg font-semibold text-sm
+                             hover:opacity-85 active:scale-95 transition-all duration-200 cursor-pointer"
                                 >
                                     <Send size={15} />
                                     Send Message
@@ -192,7 +191,7 @@ export default function Contact() {
 function FormField({ label, id, name, type, value, onChange, error, placeholder, className }) {
     return (
         <div>
-            <label htmlFor={id} className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">
+            <label htmlFor={id} className="block text-xs font-semibold text-muted mb-1.5">
                 {label} <span className="text-red-400">*</span>
             </label>
             <input
@@ -214,22 +213,22 @@ function FormField({ label, id, name, type, value, onChange, error, placeholder,
 function ContactInfoItem({ icon, label, value, href, external }) {
     return (
         <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center flex-shrink-0 text-indigo-600 dark:text-indigo-400">
+            <div className="w-10 h-10 rounded-lg bg-bg border border-line flex items-center justify-center flex-shrink-0 text-muted">
                 {icon}
             </div>
             <div>
-                <p className="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{label}</p>
+                <p className="font-mono text-xs text-muted uppercase tracking-widest">{label}</p>
                 {href ? (
                     <a
                         href={href}
                         target={external ? '_blank' : undefined}
                         rel={external ? 'noopener noreferrer' : undefined}
-                        className="text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                        className="text-sm font-medium text-muted hover:text-fg transition-colors"
                     >
                         {value}
                     </a>
                 ) : (
-                    <p className="text-sm font-medium text-slate-700 dark:text-slate-300">{value}</p>
+                    <p className="text-sm font-medium text-muted">{value}</p>
                 )}
             </div>
         </div>

@@ -9,7 +9,7 @@ const fadeUp = {
 
 export default function Experience() {
     return (
-        <section id="experience" className="py-24 px-4 sm:px-6 lg:px-8">
+        <section id="experience" className="py-24 sm:py-32 border-t border-line px-4 sm:px-6 lg:px-8">
             <div className="max-w-4xl mx-auto">
                 <motion.div
                     variants={fadeUp}
@@ -19,10 +19,10 @@ export default function Experience() {
                     transition={{ duration: 0.5 }}
                     className="mb-12"
                 >
-                    <span className="text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-                        Career
+                    <span className="font-mono text-xs uppercase tracking-widest text-muted">
+                        03 / Career
                     </span>
-                    <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
+                    <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-fg mt-3">
                         Experience
                     </h2>
                 </motion.div>

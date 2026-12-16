@@ -9,7 +9,7 @@ const fadeUp = {
 
 export default function Projects() {
     return (
-        <section id="projects" className="py-24 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-800/30">
+        <section id="projects" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-line">
             <div className="max-w-6xl mx-auto">
                 <motion.div
                     variants={fadeUp}
@@ -19,13 +19,13 @@ export default function Projects() {
                     transition={{ duration: 0.5 }}
                     className="mb-12"
                 >
-                    <span className="text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-                        Work
+                    <span className="font-mono text-xs uppercase tracking-widest text-muted">
+                        04 / Work
                     </span>
-                    <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
+                    <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-fg mt-3">
                         Featured Projects
                     </h2>
-                    <p className="mt-3 text-slate-500 dark:text-slate-400 text-sm max-w-xl">
+                    <p className="mt-3 text-muted text-sm max-w-xl">
                         Internal web applications I built as a Web Developer Intern at PERURI.
                     </p>
                 </motion.div>
