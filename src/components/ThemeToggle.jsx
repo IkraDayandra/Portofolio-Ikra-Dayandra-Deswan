@@ -1,16 +1,13 @@
-import { Moon, Sun } from 'lucide-react';
+import { Contrast } from './Icons';
 
 export default function ThemeToggle({ dark, onToggle }) {
     return (
         <button
             onClick={onToggle}
             aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="p-2 rounded-lg border border-line bg-card
-                 text-muted hover:text-fg
-                 hover:border-muted
-                 transition-all duration-200 cursor-pointer"
+            className="grid size-10 cursor-pointer place-items-center rounded-full border border-line text-muted transition-colors hover:border-stroke hover:text-fg"
         >
-            {dark ? <Sun size={18} /> : <Moon size={18} />}
+            <Contrast size={18} flipped={dark} />
         </button>
     );
 }

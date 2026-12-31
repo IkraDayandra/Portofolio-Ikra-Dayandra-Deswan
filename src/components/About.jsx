@@ -1,80 +1,33 @@
-import { motion } from 'framer-motion';
-import { CheckCircle } from 'lucide-react';
 import { about, currentFocus } from '../data/portfolio';
-
-const fadeUp = {
-    hidden: { opacity: 0, y: 24 },
-    visible: { opacity: 1, y: 0 },
-};
+import Reveal, { SectionHeading } from './Reveal';
 
 export default function About() {
+    const [lead, ...rest] = about.text.split('\n\n');
+
     return (
-        <section id="about" className="py-24 sm:py-32 border-t border-line px-4 sm:px-6 lg:px-8">
-            <div className="max-w-6xl mx-auto">
-                {/* Section header */}
-                <motion.div
-                    variants={fadeUp}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.5 }}
-                    className="mb-12"
-                >
-                    <span className="font-mono text-xs uppercase tracking-widest text-muted">
-                        01 / About
-                    </span>
-                    <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-fg mt-3">
-                        About Me
-                    </h2>
-                </motion.div>
+        <section id="about" className="border-t border-line px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
+            <div className="mx-auto max-w-6xl">
+                <SectionHeading title="About Me" />
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                    {/* About text */}
-                    <motion.div
-                        variants={fadeUp}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{ duration: 0.5, delay: 0.1 }}
-                        className="space-y-4"
-                    >
-                        {about.text.split('\n\n').map((para, i) => (
-                            <p
-                                key={i}
-                                className="text-muted leading-relaxed"
-                            >
-                                {para}
-                            </p>
+                <div className="grid gap-14 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
+                    <Reveal>
+                        <p className="max-w-3xl text-2xl leading-snug tracking-[-0.015em] text-fg sm:text-[1.75rem]">{lead}</p>
+                        {rest.map((para) => (
+                            <p key={para} className="mt-6 max-w-2xl leading-relaxed text-muted">{para}</p>
                         ))}
-                    </motion.div>
+                    </Reveal>
 
-                    {/* Current Focus */}
-                    <motion.div
-                        variants={fadeUp}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
-                    >
-                        <div className="p-6 rounded-lg bg-card border border-line">
-                            <h3 className="text-lg font-semibold text-fg mb-4">
-                                Current Focus
-                            </h3>
-                            <ul className="space-y-3">
-                                {currentFocus.map((item, i) => (
-                                    <li key={i} className="flex items-start gap-3">
-                                        <CheckCircle
-                                            size={16}
-                                            className="mt-0.5 text-muted flex-shrink-0"
-                                        />
-                                        <span className="text-sm text-muted leading-relaxed">
-                                            {item}
-                                        </span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </motion.div>
+                    <Reveal delay={0.1}>
+                        <h3 className="border-b border-fg pb-3 font-mono text-sm font-medium text-fg">Current Focus</h3>
+                        <ul>
+                            {currentFocus.map((item) => (
+                                <li key={item} className="flex gap-4 border-b border-line py-4">
+                                    <span className="mt-2.5 h-px w-4 shrink-0 bg-accent" aria-hidden="true" />
+                                    <span className="text-sm leading-relaxed text-muted">{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </Reveal>
                 </div>
             </div>
         </section>

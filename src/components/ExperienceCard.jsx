@@ -1,93 +1,59 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, Calendar, ChevronDown, ChevronUp, Briefcase, FileText, ExternalLink } from 'lucide-react';
+import { useState, useId } from 'react';
+import { motion } from 'framer-motion';
+import Reveal from './Reveal';
+import { Leader, Certificate, Expand } from './Icons';
 
-const fadeUp = {
-    hidden: { opacity: 0, y: 24 },
-    visible: { opacity: 1, y: 0 },
-};
+const pill = 'inline-flex min-h-10 items-center gap-2 rounded-full border border-stroke px-5 text-xs font-semibold text-fg transition-colors hover:border-fg';
 
-export default function ExperienceCard({ exp, index }) {
+export default function ExperienceCard({ exp }) {
     const [expanded, setExpanded] = useState(false);
+    const panelId = useId();
+    const current = Boolean(exp.status);
 
     return (
-        <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="relative pl-8 pb-10 last:pb-0"
-        >
-            {/* Timeline line */}
-            <div className="absolute left-0 top-0 bottom-0 w-px bg-line" />
-            {/* Timeline dot */}
-            <div className="absolute left-[-5px] top-1.5 w-3 h-3 rounded-full bg-fg border-2 border-bg" />
+        <Reveal className="relative grid gap-3 pb-16 pl-8 last:pb-0 md:grid-cols-[16rem_1fr] md:gap-0 md:pl-0">
+            <span
+                aria-hidden="true"
+                className={`absolute top-2 -left-[5px] size-3 rounded-full border-2 md:left-[251px] ${current ? 'border-accent bg-accent ring-4 ring-accent/25' : 'border-stroke bg-bg'}`}
+            />
 
-            <div className="p-6 rounded-lg bg-card border border-line
-                      hover:border-muted  transition-all duration-300">
-                <div className="flex items-start justify-between gap-4 flex-wrap">
-                    <div className="flex-1">
-                        <div className="flex items-center gap-2 flex-wrap">
-                            <h3 className="text-base font-semibold text-fg">{exp.title}</h3>
-                            {exp.status && (
-                                <span className="px-2 py-0.5 font-mono text-xs rounded-full text-muted border border-line">
-                                    {exp.status}
-                                </span>
-                            )}
-                        </div>
-                        <div className="flex items-center gap-1.5 mt-1">
-                            <Briefcase size={13} className="text-muted" />
-                            <span className="text-sm font-medium text-muted">{exp.company}</span>
-                        </div>
-                    </div>
+            <div className="font-mono text-xs leading-relaxed text-muted md:sticky md:top-28 md:self-start md:pr-10 md:pt-1.5">
+                <p className={current ? 'text-accent' : 'text-fg'}>{exp.date}</p>
+                <p>{exp.location}</p>
+            </div>
+
+            <div className={current ? 'rounded-2xl bg-tint p-6 sm:p-8 md:ml-10' : 'md:ml-10 md:px-8'}>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <h3 className="text-2xl font-semibold tracking-tight text-fg sm:text-3xl">{exp.title}</h3>
+                    {current && (
+                        <span className="rounded-full bg-accent px-3 py-1 font-mono text-xs text-on-accent">{exp.status}</span>
+                    )}
                 </div>
+                <p className="mt-1.5 font-medium text-fg">{exp.company}</p>
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">{exp.description}</p>
 
-                <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 font-mono text-xs text-muted">
-                    <span className="flex items-center gap-1">
-                        <Calendar size={12} />
-                        {exp.date}
-                    </span>
-                    <span className="flex items-center gap-1">
-                        <MapPin size={12} />
-                        {exp.location}
-                    </span>
-                </div>
-
-                <p className="mt-3 text-sm text-muted leading-relaxed">{exp.description}</p>
-
-                {/* Expandable responsibilities */}
                 <button
                     onClick={() => setExpanded((v) => !v)}
-                    className="mt-4 flex items-center gap-1.5 text-xs font-medium text-muted hover:text-fg transition-colors cursor-pointer"
+                    className="mt-3 inline-flex min-h-10 cursor-pointer items-center gap-2 text-sm font-medium text-fg hover:text-accent"
                     aria-expanded={expanded}
+                    aria-controls={panelId}
                 >
-                    {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                    <Expand size={14} open={expanded} />
                     {expanded ? 'Show less' : 'Show responsibilities'}
                 </button>
 
-                <AnimatePresence initial={false}>
+                <div id={panelId}>
                     {expanded && (
-                        <motion.div
-                            key="content"
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.3 }}
-                            className="overflow-hidden"
-                        >
-                            <ul className="mt-3 space-y-1.5 pl-1">
-                                {exp.responsibilities.map((r, i) => (
-                                    <li key={i} className="flex items-start gap-2 text-sm text-muted">
-                                        <span className="mt-2 w-1 h-1 rounded-full bg-muted flex-shrink-0" />
-                                        {r}
-                                    </li>
+                        <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+                            <ul className="mt-3 max-w-2xl divide-y divide-line border-y border-line">
+                                {exp.responsibilities.map((r) => (
+                                    <li key={r} className="py-2.5 text-sm leading-relaxed text-muted">{r}</li>
                                 ))}
                             </ul>
 
-                            <div className="mt-4 flex flex-wrap gap-2">
+                            <div className="mt-5 flex flex-wrap gap-2">
                                 {exp.technologies.map((tech) => (
-                                    <span key={tech} className="px-2 py-0.5 font-mono text-xs rounded-full bg-bg text-muted border border-line">
+                                    <span key={tech} className="rounded-md border border-line bg-card px-2.5 py-1 font-mono text-xs text-muted">
                                         {tech}
                                     </span>
                                 ))}
@@ -95,45 +61,31 @@ export default function ExperienceCard({ exp, index }) {
 
                             {/* Certificate button — only shown if experience has a certificate */}
                             {exp.certificateFile && (
-                                <div className="mt-4">
+                                <div className="mt-5">
                                     <a
                                         href={`${import.meta.env.BASE_URL}${exp.certificateFile.replace(/^\//, '')}`}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold
-                               border border-line
-                               text-fg
-                               hover:bg-card
-                               transition-all duration-200"
+                                        className={pill}
                                     >
-                                        <FileText size={13} />
+                                        <Certificate />
                                         {exp.certificateLabel || 'View Certificate'}
                                     </a>
                                 </div>
                             )}
 
-                            {/* Portfolio Link button */}
                             {exp.portfolioLink && (
-                                <div className="mt-4">
-                                    <a
-                                        href={exp.portfolioLink}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold
-                               border border-line
-                               text-fg
-                               hover:bg-card
-                               transition-all duration-200"
-                                    >
-                                        <ExternalLink size={13} />
+                                <div className="mt-5">
+                                    <a href={exp.portfolioLink} target="_blank" rel="noopener noreferrer" className={pill}>
+                                        <Leader to="up-right" size={14} />
                                         {exp.portfolioLabel || 'View Portfolio'}
                                     </a>
                                 </div>
                             )}
                         </motion.div>
                     )}
-                </AnimatePresence>
+                </div>
             </div>
-        </motion.div>
+        </Reveal>
     );
 }
