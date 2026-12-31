@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect x=".5" y=".5" width="31" height="31" rx="7.5" fill="#0a0a0a" stroke="#3f3f46"/>
-  <rect x="10" y="7" width="5" height="18" rx="1" fill="#f5f5f5"/>
-  <circle cx="21" cy="22" r="3" fill="#818cf8"/>
+  <!-- "I" drawn as a text cursor (I-beam), with the square dot from the "Ikra." logo -->
+  <path d="M1 4H6Q11 4 11 9V23Q11 28 6 28H1M21 4H16Q11 4 11 9M21 28H16Q11 28 11 23" fill="none" stroke="#6d70f6" stroke-width="6"/>
+  <rect x="24" y="23" width="8" height="8" fill="#6d70f6"/>
 </svg>
